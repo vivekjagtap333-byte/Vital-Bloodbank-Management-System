@@ -8,17 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/public-pages.css" />
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#overview" aria-label="VitalFlow home"><span class="brand-mark">✚</span><span>vital<span class="brand-light">flow</span></span></a>
+      <a class="brand" href="#overview" aria-label="VitalFlow home"><span class="brand-mark">✚</span><span>Vital<span class="brand-light">Flow</span></span></a>
       <div class="workspace-label">WORKSPACE</div>
       <nav id="navigation" aria-label="Main navigation">
         <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
         <div class="nav-caption">BLOOD OPERATIONS</div>
-        <button class="nav-item" data-page="inventory"><span class="nav-icon">▣</span>Blood inventory <span class="nav-count" id="nav-stock">0</span></button>
+        <button class="nav-item" data-page="stock"><span class="nav-icon">▣</span>Blood inventory <span class="nav-count" id="nav-stock">0</span></button>
         <button class="nav-item" data-page="requests"><span class="nav-icon">↗</span>Blood requests</button>
         <button class="nav-item" data-page="donations"><span class="nav-icon">♡</span>Donations</button>
         <div class="nav-caption">PEOPLE</div>
@@ -35,6 +36,6 @@
   </div>
   <div id="modal-root"></div>
   <div id="toast-root" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

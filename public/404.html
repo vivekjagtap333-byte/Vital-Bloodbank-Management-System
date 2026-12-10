@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>Page not found | VitalFlow</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+      .not-found { max-width: 560px; text-align: center; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 48px 36px; box-shadow: var(--shadow); }
+      .not-found .eyebrow { margin-bottom: 12px; }
+      .not-found-code { color: var(--red); font: 800 clamp(72px, 18vw, 112px)/1 Manrope, sans-serif; letter-spacing: -8px; }
+      .not-found h1 { font: 700 24px Manrope, sans-serif; margin: 16px 0 8px; }
+      .not-found p { color: var(--muted); line-height: 1.6; margin: 0 0 22px; }
+      .not-found .heading-actions { justify-content: center; flex-wrap: wrap; }
+    </style>
+  </head>
+  <body>
+    <main class="not-found" aria-labelledby="page-title">
+      <div class="eyebrow">VITALFLOW / 404</div>
+      <div class="not-found-code" aria-hidden="true">404</div>
+      <h1 id="page-title">We couldn't find that page</h1>
+      <p>The address may be incorrect, or the page may have moved.</p>
+      <div class="heading-actions">
+        <a class="btn btn-primary" href="/">Go to overview</a>
+        <button class="btn" type="button" onclick="history.back()">Go back</button>
+      </div>
+    </main>
+  </body>
+</html>
