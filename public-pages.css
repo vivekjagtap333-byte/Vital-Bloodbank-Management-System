@@ -317,3 +317,54 @@ body.public-mode{background:#fbf9f7}
 @keyframes heartbeat{0%,100%{box-shadow:0 0 0 0 #bd354d18}50%{box-shadow:0 0 0 6px #bd354d00}}
 @media(max-width:700px){.hero-art{animation:art-arrive .65s .14s both}.workflow-step{animation:none}}
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero-copy>*,.hero-art,.hero-slide.is-active img,.hero-kicker-dot,.hero-tagline:before,.live-dot,.trust-strip,.feature-card,.feature-icon,.workflow-step,.workflow-number{animation:none!important;transition:none!important;translate:none!important;scale:none!important}.hero-copy>*,.hero-art,.trust-strip{opacity:1}}
+
+.workflow-step{overflow:hidden}
+.workflow-photo{display:block;width:100%;height:86px;margin-top:13px;object-fit:cover;object-position:center 42%;border-radius:9px;opacity:.86;box-shadow:inset 0 0 0 1px #ffffff16;transition:transform .35s ease,opacity .25s ease}
+.workflow-step:hover .workflow-photo{transform:scale(1.035);opacity:1}
+@media(max-width:700px){.workflow-photo{height:105px}}
+@media(prefers-reduced-motion:reduce){.workflow-photo{transition:none}}
+
+.workflow-carousel{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:10px}
+.workflow-steps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 2px 13px;isolation:auto}
+.workflow-steps::-webkit-scrollbar{display:none}
+.workflow-step{display:flex;flex:0 0 calc((100% - 32px)/3);flex-direction:column;min-height:350px;padding:22px;scroll-snap-align:start}
+.workflow-step h3{font-size:16px;margin:18px 0 9px}
+.workflow-step p{font-size:12px;line-height:1.55}
+.workflow-photo{height:135px;margin-top:auto;padding-top:15px;box-sizing:content-box}
+.workflow-arrow{height:38px;width:38px;border:1px solid #ffffff25;border-radius:50%;background:#ffffff0b;color:#ffbac2;font-size:18px;display:grid;place-items:center;transition:background .2s ease,transform .2s ease,border-color .2s ease}
+.workflow-arrow:hover{transform:scale(1.08);background:#bd354d35;border-color:#f0a4ad66}
+@media(max-width:900px){.workflow-step{flex-basis:calc((100% - 16px)/2);min-height:330px}}
+@media(max-width:700px){.workflow-carousel{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px}.workflow-arrow{height:30px;width:30px;font-size:15px}.workflow-step{flex-basis:100%;min-height:340px;padding:19px}.workflow-photo{height:150px}}
+@media(prefers-reduced-motion:reduce){.workflow-steps{scroll-behavior:auto}}
+
+.workflow-carousel{grid-template-columns:38px minmax(0,1fr) 38px;gap:10px}
+.workflow-steps{position:relative;height:430px;display:block;overflow:visible;padding:0;perspective:1400px;transform-style:preserve-3d;transform:rotateY(var(--workflow-rotation,0deg));transition:transform 1.15s cubic-bezier(.2,.72,.25,1);scroll-snap-type:none;scroll-behavior:auto;}
+.workflow-step{position:absolute;top:50%;left:50%;width:min(440px,calc(100vw - 110px));height:370px;min-height:0;box-sizing:border-box;transform-style:preserve-3d;backface-visibility:hidden;}
+.workflow-step:nth-child(1){transform:translate(-50%,-50%) rotateY(0deg) translateZ(min(330px,40vw))}
+.workflow-step:nth-child(2){transform:translate(-50%,-50%) rotateY(90deg) translateZ(min(330px,40vw))}
+.workflow-step:nth-child(3){transform:translate(-50%,-50%) rotateY(180deg) translateZ(min(330px,40vw))}
+.workflow-step:nth-child(4){transform:translate(-50%,-50%) rotateY(270deg) translateZ(min(330px,40vw))}
+.workflow-step h3{font-size:17px}
+.workflow-step p{font-size:12px}
+.workflow-photo{height:145px}
+@media(max-width:700px){.workflow-steps{height:405px;perspective:1000px}.workflow-step{width:min(390px,calc(100vw - 96px));height:350px;padding:18px}.workflow-step:nth-child(1){transform:translate(-50%,-50%) rotateY(0deg) translateZ(min(245px,65vw))}.workflow-step:nth-child(2){transform:translate(-50%,-50%) rotateY(90deg) translateZ(min(245px,65vw))}.workflow-step:nth-child(3){transform:translate(-50%,-50%) rotateY(180deg) translateZ(min(245px,65vw))}.workflow-step:nth-child(4){transform:translate(-50%,-50%) rotateY(270deg) translateZ(min(245px,65vw))}.workflow-photo{height:130px}}
+@media(prefers-reduced-motion:reduce){.workflow-steps{transition:none}}
+
+.workflow-carousel{display:block}
+.workflow-steps{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.workflow-steps.is-dragging{cursor:grabbing;transition:none}
+.workflow-photo{pointer-events:none;-webkit-user-drag:none}
+
+.blood-groups-section{max-width:1420px;width:calc(100% - 64px);margin:0 auto 22px;padding:35px clamp(24px,4vw,56px);border:1px solid #f1dfe2;border-radius:18px;background:linear-gradient(125deg,#fffafa,#fff 58%,#fff3f5);box-shadow:0 12px 32px #5424330a}
+.blood-groups-heading{text-align:center;margin-bottom:23px}
+.blood-groups-heading .eyebrow{color:#ad354c;margin-bottom:8px}
+.blood-groups-heading h2{font:750 clamp(24px,2.7vw,32px)/1.1 Manrope,sans-serif;color:#293443;margin:0;letter-spacing:-.8px}
+.blood-groups-heading p{font-size:12px;color:#7f8998;margin:8px 0 0}
+.blood-groups-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:11px}
+.blood-group-card{min-height:104px;border:1px solid #f0e2e3;border-radius:13px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 15px #55253509;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.blood-group-card:hover{transform:translateY(-4px);border-color:#d98b98;box-shadow:0 11px 22px #55253516}
+.blood-group-card strong{font:800 25px/1 Manrope,sans-serif;letter-spacing:-.7px;color:#9d2942}
+.blood-type-drop{width:13px;height:17px;background:linear-gradient(145deg,#df7181,#a62b45);border-radius:75% 75% 70% 0;transform:rotate(-45deg);box-shadow:0 3px 7px #a62b4530}
+@media(max-width:900px){.blood-groups-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.blood-groups-section{padding:30px 26px}}
+@media(max-width:700px){.blood-groups-section{width:calc(100% - 28px);margin-bottom:15px;padding:26px 18px}.blood-groups-grid{gap:9px}.blood-group-card{min-height:91px}.blood-group-card strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.blood-group-card{transition:none}}
