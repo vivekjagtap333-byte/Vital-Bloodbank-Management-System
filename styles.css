@@ -4,3 +4,5 @@
 .brand-mark svg{display:block;width:78%;height:78%;overflow:visible}.brand-mark svg path:first-child{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.brand-mark svg .brand-cross{fill:currentColor}.brand .brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}.brand .brand-name{font:800 18px/1 Manrope,sans-serif;letter-spacing:-.7px}.brand .brand-tagline{font:800 7px/1 'DM Sans',sans-serif;letter-spacing:1.1px;color:#a9465a}
 
 .profile>div:nth-child(2){min-width:0;flex:1}.profile strong,.profile small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-user-name{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:600;color:#485361}.avatar img,.top-avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.top-avatar img{width:30px;height:30px}
+
+.icon-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
