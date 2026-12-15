@@ -38,6 +38,20 @@ VITE_GOOGLE_CLIENT_ID=<same Google Web application Client ID>
 
 `VITE_GOOGLE_CLIENT_ID` is public by design. Never put `DATABASE_URL`, `JWT_SECRET`, or a Google Client Secret in a `VITE_*` variable. Rebuild after changing Vite variables.
 
+### GitHub Pages for this repository
+
+The workflow in `.github/workflows/deploy-pages.yml` builds and deploys the Vite `dist/` output whenever code is pushed to `main`. In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source. The workflow configures the correct `/Vital-Bloodbank-Management-System/` project-site path.
+
+Without build variables, the published site opens in demo mode. To use the live API, add these as repository **Actions variables** under **Settings → Secrets and variables → Actions → Variables**:
+
+```text
+VITE_ENABLE_SEED_DATA=false
+VITE_API_BASE_URL=https://your-api-host.example/api
+VITE_GOOGLE_CLIENT_ID=your-web-client-id.apps.googleusercontent.com
+```
+
+The API must be deployed separately; a local URL such as `http://localhost:8000/api` is not reachable by website visitors. Set `GOOGLE_CLIENT_ID`, MySQL connection settings, `JWT_SECRET`, and `FRONTEND_ORIGINS` on the API host. Once configured, pushing to `main` rebuilds the frontend with these variables.
+
 ## 4. Configure Google Identity Services
 
 Follow the numbered steps in [AUTH.md](AUTH.md). Add the exact frontend HTTPS origin to Google Authorized JavaScript origins and the API `FRONTEND_ORIGINS`. This implementation uses Google Identity Services popup UX with backend ID-token verification, so it does not need an authorized redirect URI or Google Client Secret. Add test accounts while the Google consent screen is in testing mode.
