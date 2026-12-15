@@ -40,9 +40,11 @@ Open the local URL Vite prints (usually `http://localhost:5173`). For a producti
 
 - The default `.env.example` sets `VITE_ENABLE_SEED_DATA=true`. In this mode the dashboard loads sample data and saves demo edits in the current browser's local storage.
 - To connect real database data, provide a separate HTTP backend, set `VITE_ENABLE_SEED_DATA=false`, and set `VITE_API_BASE_URL` to the backend API URL. See `deployment.md` for expected endpoints. The browser frontend must not connect directly to MySQL.
-- Login and sign-up are UI forms only; there is no authentication service and no passwords are stored. Do not represent these as working account creation until an auth backend is connected.
+- Login and sign-up connect to the API only when `VITE_ENABLE_SEED_DATA=false` and the API is configured. Demo mode does not create or authenticate real accounts.
 - The workspace currently covers overview, donors, recipients, inventory, requests, donations, and appointments. The SQL schema's doctors, staff, blood tests, and transactions do not yet have frontend screens.
-- The SQL database supplied in the original conversation is not included in this project folder. If implementation needs its exact schema, ask the user to provide the SQL file again or locate it in the workspace.
+- The user's SQL attachment defines `Blood_Bank_Management_System` with singular tables (`donor`, `hospital`, `recipient`, `blood_bank`, `blood_stock`, `blood_donation`, `blood_request`, `blood_transaction`, `doctor`, `staff`, `blood_test`, `appointment`). Backend migrations map the current frontend's tables and add workspace/account columns; they do not expose the other four tables yet.
+
+The `server/` folder now contains a Node API, MySQL migrations based on the supplied SQL schema, organization-scoped data routes, bcrypt password hashing, and HttpOnly server sessions. Read `server/README.md` before running or deploying it. Back up the database before applying migrations; the user's original SQL script begins with `DROP DATABASE` and would erase an existing database if run again.
 
 ## Working guidance for the next agent
 
