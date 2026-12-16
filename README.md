@@ -1,38 +1,97 @@
-# VitalFlow Blood Bank Frontend
+# VitalFlow — Blood Bank Management System
 
-**Live Demo:** [Vital Bloodbank Management System](https://vivekjagtap333-byte.github.io/Vital-Bloodbank-Management-System/)
+**Live Frontend:** https://vivekjagtap333-byte.github.io/Vital-Bloodbank-Management-System/
 
-A responsive React and Vite frontend for the supplied blood bank database schema. It now opens on a public landing page with login and sign-up screens, while preserving the existing dashboard workflows and one-click demo access.
+A full-stack Blood Bank Management System built with **React 18 + Vite** (frontend), **Node.js + Express 5** (backend REST API), and **MySQL 8** (relational database), featuring organization-scoped workspaces, email/password + Google Identity Services authentication, and transactional blood inventory management.
 
-## Requirements
+## Architecture
 
-- Node.js 20.19+ or 22.12+
-- npm
+- **Frontend (`/`)**: React 18 + Vite static SPA using hash-based routing (`#landing`, `#login`, `#signup`, `#overview`, `#stock`, `#requests`, `#donations`, `#donors`, `#recipients`, `#appointments`, `#banks`, `#hospitals`, `#help`) and a centralized API client (`src/services/api.js`).
+- **Backend (`/server`)**: Express 5 REST API with `mysql2`, `bcryptjs`, `jose` (access/refresh JWTs), `google-auth-library`, `helmet`, `cors`, and `express-rate-limit`.
+- **Database**: MySQL 8 (`Blood_Bank_Management_System`) with `organizations`, `users`, `auth_sessions`, `record_sequences`, and organization-scoped operational tables (`donor`, `hospital`, `recipient`, `blood_bank`, `blood_stock`, `blood_donation`, `blood_request`, `appointment`).
 
-## Run locally
+## Prerequisites
+
+- Node.js `22.12+` (or `20.19+` for frontend)
+- npm `10+`
+- MySQL `8.x`
+
+## Local Setup
+
+### 1. MySQL Setup
+
+1. Create a MySQL database (e.g. `Blood_Bank_Management_System`).
+2. If starting from an empty database, import the non-destructive base schema:
+   ```powershell
+   mysql -u root -p Blood_Bank_Management_System < server/sql/schema.sql
+   ```
+3. Run the API migrations from `server/`:
+   ```powershell
+   Set-Location server
+   npm ci
+   Copy-Item .env.example .env
+   # Edit server/.env with your MySQL credentials and a 32+ byte JWT_SECRET
+   npm run migrate
+   ```
+
+### 2. Backend Setup
 
 ```powershell
-npm install
-Copy-Item .env.example .env.local
+Set-Location server
 npm run dev
 ```
 
-Open the local URL printed by Vite. Use `npm run build` to create the Vercel-ready static output in `dist/` and `npm run preview` to inspect that build locally.
+Verify health:
+- `GET http://localhost:8000/health` (process liveness)
+- `GET http://localhost:8000/api/health` (API + MySQL connectivity)
 
-## Data modes
+### 3. Frontend Setup
 
-`VITE_ENABLE_SEED_DATA=true` (the default) loads the sample rows from `seed.js` and stores demo changes in this browser's local storage. Set it to `false` and set `VITE_API_BASE_URL` to use a backend. Backend mode never displays sample records. It expects the endpoints documented in [deployment.md](deployment.md).
+```powershell
+npm ci
+Copy-Item .env.example .env.local
+# Set VITE_ENABLE_SEED_DATA=false and VITE_API_BASE_URL=http://localhost:8000/api
+npm run dev
+```
 
-Vite embeds `VITE_*` settings in the public frontend. Do not place passwords, database credentials, private tokens, or other secrets in these variables.
+For a standalone browser demo without a backend, set `VITE_ENABLE_SEED_DATA=true` in `.env.local`.
 
-## Landing and account screens
+## Environment Variables
 
-The landing page is the default route. Use **Log in** or **Create account** to open the account screens, or choose **Explore the live demo** to open the workspace. Authentication works when backend mode is enabled and the API service is configured; seed/demo mode does not create real accounts.
+### Frontend (`.env.local` / GitHub Actions Variables)
 
-## Scope
+| Variable | Description |
+| --- | --- |
+| `VITE_ENABLE_SEED_DATA` | `false` for live backend mode, `true` for local demo mode |
+| `VITE_API_BASE_URL` | Backend API base URL (e.g. `https://your-backend-domain.com/api`) |
+| `VITE_GOOGLE_CLIENT_ID` | Public Google Web OAuth Client ID |
 
-The frontend covers the overview, donors, recipients, inventory, requests, donations, and appointments. It uses blood banks and hospitals as lookup data. The supplied SQL also defines doctors, staff, blood tests, and blood transactions; those tables do not yet have screens in this frontend. The browser must communicate with a backend API, never directly with MySQL.
+### Backend (`server/.env`)
 
-See [project-audit.md](project-audit.md) for audit findings and [deployment.md](deployment.md) for API setup and the GitHub-to-Vercel workflow.
+| Variable | Description |
+| --- | --- |
+| `PORT` | Server port (default `8000`, or `5000` / host-assigned) |
+| `NODE_ENV` | `development` or `production` |
+| `DATABASE_URL` | MySQL connection URL (or use `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) |
+| `DB_SSL` | `true` for TLS-enabled hosted MySQL, `false` for local |
+| `FRONTEND_ORIGINS` | Comma-separated allowed frontend origins (e.g. `https://vivekjagtap333-byte.github.io`) |
+| `GOOGLE_CLIENT_ID` | Same Google Web OAuth Client ID |
+| `JWT_SECRET` | Random secret (at least 32 bytes) |
 
-The backend API is Node.js/Express with MySQL; it is not a Django project. Google Identity Services setup and credential instructions are in [AUTH.md](AUTH.md), API routes in [API_DOCUMENTATION.md](API_DOCUMENTATION.md), schema setup in [DATABASE_SETUP.md](DATABASE_SETUP.md), and deployment in [HOSTING_SETUP.md](HOSTING_SETUP.md), [DEPLOYMENT.md](DEPLOYMENT.md), and [server/README.md](server/README.md). Backend mode requires a hosted MySQL database, a deployed API, and a Google Web Client ID before Google sign-in can work on the public site.
+## API Endpoints
+
+- **Health**: `GET /health`, `GET /api/health`, `GET /api/health/database`
+- **Auth**: `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/google`, `POST /api/auth/token/refresh`, `POST /api/auth/token/verify`, `GET /api/auth/me`, `POST /api/auth/logout`
+- **Resources** (Bearer JWT required):
+  - `/api/donors`, `/api/recipients`, `/api/blood-stock`, `/api/blood-requests`, `/api/blood-donations`, `/api/appointments`, `/api/blood-banks`, `/api/hospitals`
+
+## Deployment
+
+- **Frontend (GitHub Pages)**: Automatically built and deployed via `.github/workflows/deploy-pages.yml` on push to `main`. Configure `VITE_ENABLE_SEED_DATA=false`, `VITE_API_BASE_URL`, and `VITE_GOOGLE_CLIENT_ID` in GitHub **Settings → Secrets and variables → Actions → Variables**.
+- **Backend & MySQL**: GitHub Pages only hosts static files. Deploy `server/` to a Node.js host (e.g. Railway using `server/Dockerfile`) with a managed MySQL 8 database. Set `FRONTEND_ORIGINS=https://vivekjagtap333-byte.github.io` and run `npm run migrate` once after database initialization.
+
+## Troubleshooting
+
+- **CORS / 403 Origin Error**: Ensure `FRONTEND_ORIGINS` on the backend includes the exact frontend origin (`https://vivekjagtap333-byte.github.io` or `http://localhost:5173`) with no trailing slash.
+- **`/api/health` returns 503**: Check `DATABASE_URL` / `DB_*` credentials, MySQL network access, and `DB_SSL`.
+- **Google Sign-In fails**: Verify both `VITE_GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_ID` match and the frontend origin is listed under Google Cloud **Authorized JavaScript origins**.

@@ -1,12 +1,12 @@
-import { seed } from '../../seed.js';
-
 const STORAGE_KEY = 'vitalflow-data';
+const COLLECTION_KEYS = ['donors', 'banks', 'hospitals', 'stock', 'recipients', 'requests', 'donations', 'appointments'];
 
 export function emptyData() {
-  return Object.fromEntries(Object.keys(seed).map((key) => [key, []]));
+  return Object.fromEntries(COLLECTION_KEYS.map((key) => [key, []]));
 }
 
-export function loadSeedData() {
+export async function loadSeedData() {
+  const { seed } = await import('../../seed.js');
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     return saved ? { ...structuredClone(seed), ...saved } : structuredClone(seed);

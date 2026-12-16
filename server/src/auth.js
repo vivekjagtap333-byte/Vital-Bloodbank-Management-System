@@ -147,9 +147,9 @@ async function createWorkspaceAccount({ name, email, passwordHash = null, organi
       [userId, organizationId, name, email, passwordHash, google?.sub || null, Boolean(google), google?.pictureUrl || null, google?.givenName || null, google?.familyName || null, google?.locale || null],
     );
     if (!claimImportedWorkspace) {
-      await connection.execute('INSERT INTO blood_bank (organization_id, bank_name, city) VALUES (?, ?, ?)', [organizationId, organizationName, 'Not set']);
-      const hospitalId = await allocateId('hospital');
-      await connection.execute('INSERT INTO hospital (hospital_id, organization_id, Address, city) VALUES (?, ?, ?, ?)', [hospitalId, organizationId, `${organizationName} Hospital`, 'Not set']);
+      await connection.execute('INSERT INTO blood_bank (organization_id, bank_name, city) VALUES (?, ?, ?)', [organizationId, organizationName.slice(0, 100), 'Not set']);
+      const hospitalId = await allocateId('hospital', connection);
+      await connection.execute('INSERT INTO hospital (hospital_id, organization_id, Address, city) VALUES (?, ?, ?, ?)', [hospitalId, organizationId, `${organizationName.slice(0, 90)} Hospital`, 'Not set']);
     }
     await connection.commit();
   } catch (error) {

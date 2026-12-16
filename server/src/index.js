@@ -10,7 +10,19 @@ import { dataRouter } from './resources.js';
 const app = express();
 const port = Number(process.env.PORT || 8000);
 const host = process.env.HOST || (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1');
-const origins = new Set((process.env.FRONTEND_ORIGINS || 'http://localhost:5173').split(',').map((origin) => origin.trim()).filter(Boolean).map((origin) => new URL(origin).origin));
+const defaultOrigins = process.env.NODE_ENV === 'production'
+  ? ''
+  : 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173';
+const rawOrigins = [process.env.FRONTEND_ORIGINS, process.env.FRONTEND_URL, defaultOrigins]
+  .filter(Boolean)
+  .join(',');
+const origins = new Set(
+  rawOrigins
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+    .map((origin) => new URL(origin).origin),
+);
 const isSafeMethod = (method) => ['GET', 'HEAD', 'OPTIONS'].includes(method);
 
 app.disable('x-powered-by');
@@ -35,23 +47,44 @@ app.use((req, res, next) => {
   return next();
 });
 
-const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-8', legacyHeaders: false, message: { message: 'Too many sign-in attempts. Please wait and try again.' } });
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 25,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { message: 'Too many sign-in attempts. Please wait and try again.' },
+});
+const refreshLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 120,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { message: 'Too many session refresh requests. Please wait and try again.' },
+});
+
 function requireHttps(req, res, next) {
   if (process.env.NODE_ENV === 'production' && !req.secure) return res.status(400).json({ message: 'Authentication requires HTTPS.' });
   return next();
 }
+
+async function checkDatabaseHealth(_req, res) {
+  try {
+    await query('SELECT 1');
+    return res.json({ status: 'ok', database: 'available' });
+  } catch {
+    return res.status(503).json({ status: 'unavailable', database: 'unavailable' });
+  }
+}
+
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 
 const api = express.Router();
-api.get('/health', (_req, res) => res.json({ status: 'ok' }));
-api.get('/health/database', async (_req, res) => {
-  try { await query('SELECT 1'); return res.json({ status: 'ok', database: 'available' }); }
-  catch { return res.status(503).json({ status: 'unavailable', database: 'unavailable' }); }
-});
+api.get('/health', checkDatabaseHealth);
+api.get('/health/database', checkDatabaseHealth);
 api.post('/auth/signup', requireHttps, authLimiter, register);
 api.post('/auth/login', requireHttps, authLimiter, login);
 api.post('/auth/google', requireHttps, authLimiter, googleLogin);
-api.post('/auth/token/refresh', requireHttps, authLimiter, refreshToken);
+api.post('/auth/token/refresh', requireHttps, refreshLimiter, refreshToken);
 api.post('/auth/token/verify', requireHttps, requireUser, verifyToken);
 api.get('/auth/me', requireUser, currentUser);
 api.post('/auth/logout', requireHttps, logout);

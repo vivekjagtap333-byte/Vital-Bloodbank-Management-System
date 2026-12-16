@@ -1,25 +1,13 @@
 import 'dotenv/config';
 import { readFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import mysql from 'mysql2/promise';
+import { getDbConnectionConfig } from './db.js';
 import { up as migrateWorkspace } from '../migrations/002_workspace.js';
 import { up as migrateGoogleJwt } from '../migrations/003_google_jwt.js';
 
-if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required.');
-const url = new URL(process.env.DATABASE_URL);
-const connection = await mysql.createConnection({
-  host: url.hostname,
-  port: Number(url.port || 3306),
-  user: decodeURIComponent(url.username),
-  password: decodeURIComponent(url.password),
-  database: decodeURIComponent(url.pathname.replace(/^\//, '')),
-  timezone: 'Z',
-  multipleStatements: true,
-  ...(process.env.DB_SSL === 'true' ? { ssl: { rejectUnauthorized: true } } : {}),
-  ...(process.env.DB_SERVER_PUBLIC_KEY ? { serverPublicKey: readFileSync(process.env.DB_SERVER_PUBLIC_KEY) } : {}),
-});
+const connection = await mysql.createConnection(getDbConnectionConfig({ multipleStatements: true }));
 try {
   await connection.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
     name VARCHAR(190) PRIMARY KEY,
