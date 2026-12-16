@@ -1,5 +1,7 @@
 # VitalFlow Blood Bank Frontend
 
+**Live Demo:** [Vital Bloodbank Management System](https://vivekjagtap333-byte.github.io/Vital-Bloodbank-Management-System/)
+
 A responsive React and Vite frontend for the supplied blood bank database schema. It now opens on a public landing page with login and sign-up screens, while preserving the existing dashboard workflows and one-click demo access.
 
 ## Requirements
